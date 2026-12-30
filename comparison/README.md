@@ -1,6 +1,6 @@
 # TinyStories generation comparison
 
-Run from the [NCM project](https://github.com/Benjamin23-B/ncm/tree/1c4de46abe8849f7a47aa6077da738d65dcb5539) from the repository root. Use the repository's CPU setup and transformers 4.56.2. The first command fetches the published NCM weights. The script downloads the AR model or accepts a local checkpoint via --ar.
+Run the commands below from the repository root. Use the repository's CPU setup and transformers 4.56.2. The first command fetches the published NCM weights. The script downloads the AR model or accepts a local checkpoint via --ar.
 
 ```bash
 python predict.py tinystories --fetch
@@ -31,3 +31,18 @@ The first two rows use sampled AR. GPT-2-large scored generated text, and the pa
 On an AMD EPYC 9V45 cloud CPU, the median latency was 1.530 seconds for NCM and 2.444 seconds for AR. NCM finished first in all 16 pairs. Aggregate word throughput was 65.9 versus 41.0 words per second. NCM used 88.61M generator parameters and a 36.43M codec. The AR checkpoint named TinyStories-33M had 68.51M total parameters including embeddings.
 
 Five of 16 NCM outputs and zero of 16 AR outputs had an immediately repeated word. This exploratory check counted samples matching the case-insensitive regular expression `\b(\w+)\s+\1\b` in the generated text. It can count intentional repetition. Repetition of longer phrases was similar, with repeated word trigrams averaging 1.17% and 0.99% respectively. No reference model was used for the local test. Open stories.html to inspect the 16 pairs.
+
+## Experimental AR refinement
+
+Run a new draft or replay all 16 stored drafts with the following commands.
+
+```bash
+python predict.py tinystories --fetch --refine
+python comparison/replay.py > replay.jsonl
+```
+
+The first command prints the original and edited story. The second emits one JSON record per draft. Use --refine PATH or --ar PATH respectively for a local GPT-Neo TinyStories checkpoint. The default model downloads on first use.
+
+For up to three adjacent repeated word pairs per segment, the refiner tries keeping or deleting the second word. GPT-Neo scores all candidates together in one causal forward pass. The best edit must reduce average negative log likelihood by more than 0.02 nats per token. This initial threshold is a heuristic. Drafts without matches skip the model.
+
+[Replay results](refined.jsonl) show that all nine adjacent repeats across five drafts were removed. The other eleven drafts were unchanged. Mean additional CPU time over all 16 drafts was 304 ms after warmup, ranging from 383 ms to 2.05 seconds for drafts that required scoring. This measures postprocessing alone. The sample set motivated this rule, so it cannot establish generalization. The method can delete intentional emphasis or valid phrases like “had had” and cannot fix plot contradictions or general grammar. A useful next check is a blinded comparison on unseen drafts against simple deletion without GPT-Neo.

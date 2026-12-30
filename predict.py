@@ -46,8 +46,12 @@ def main():
     p.add_argument('--fetch',action='store_true')
     p.add_argument('--trajectory',action='store_true')
     p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--refine', nargs='?', const='roneneldan/TinyStories-33M',
+                   help='Score duplicate-word edits with an optional AR checkpoint')
     add_speed_args(p)
     args=p.parse_args()
+    if args.refine and (args.task != 'tinystories' or args.run):
+        p.error('--refine requires the released tinystories model')
     torch.set_num_threads(4)
     torch.manual_seed(args.seed)
     if args.run:
@@ -95,6 +99,9 @@ def main():
             print(f'{level:2d}  {length:4d} codes  {runtime.decode(ids[0])}')
     result=runtime.decode(output[0].tolist())
     print('Prediction',result)
+    if args.refine:
+        from refinement import Refiner
+        print('Refined', Refiner(args.refine)(result))
     if task.startswith('sudoku'):
         print('Valid solution',valid(puzzle,result))
 
