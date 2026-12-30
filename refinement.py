@@ -47,3 +47,20 @@ class Refiner:
         scores = self.scores(choices)
         best = min(range(len(scores)), key=scores.__getitem__)
         return choices[best] if scores[0] - scores[best] > 0.02 else text
+
+
+# A narrow baseline for cases where changing a verb or emphasis is too risky.
+# Even these words can be intentionally repeated, e.g. in quoted speech.
+FUNCTION_WORDS = frozenset(
+    "a an the my your her his our their its and or but for from with to at in on "
+    "of by into was were are has have will would could should then".split()
+)
+
+
+def conservative_edit(text):
+    """Collapse adjacent pairs only for an explicit set of function words."""
+    def replace(match):
+        word = match.group(1)
+        return word if word.casefold() in FUNCTION_WORDS else match.group(0)
+
+    return REPEAT.sub(replace, text)
