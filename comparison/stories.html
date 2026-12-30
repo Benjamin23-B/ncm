@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyStories | NCM and autoregressive generation</title>
+<style>
+body{background:#f6f5f0;color:#152939;font:16px/1.5 system-ui;margin:4vw auto;padding:0 4vw;max-width:1100px}
+h1{font: bold clamp(28px,4vw,50px)/1.1 Georgia;margin:12px 0}header{color:#086459;font-size:13px;letter-spacing:2px;font-weight:700}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{border-top:4px solid #128176;background:white;padding:20px 24px}article+article{border-color:#4563bb}
+h2{font-size:20px;margin:0 0 6px}b{font-size:24px}small{color:#495c66;font-size:14px}
+blockquote{font:19px/1.5 Georgia;margin:16px 0 0;white-space:pre-wrap}
+button,select{font:inherit;border:1px solid #c8d1d4;padding:7px 14px;background:white;border-radius:6px;color:inherit;cursor:pointer}
+button:disabled{opacity:.45}nav{display:flex;gap:10px;align-items:center;margin:24px 0 12px}
+hr{border:0;border-bottom:1px dashed #bbb;margin:14px 0}
+@media(max-width:720px){section{grid-template-columns:1fr}nav{flex-wrap:wrap}}
+</style>
+<header>TINYSTORIES &nbsp; / &nbsp; CPU BENCHMARK</header>
+<h1>Two ways to write a story</h1>
+<p>16 unprompted pairs · 128 native tokens per output · batch size 1 · two CPU threads</p>
+<section><article><h2>NCM · coarse to fine</h2><b>1,530 ms</b> median latency<br>65.9 words/s · 104.4 words per output<br><small>1.2% repeated three-word sequences on average</small></article><article><h2>GPT-Neo · autoregressive</h2><b>2,444 ms</b> median latency<br>41.0 words/s · 100.4 words per output<br><small>1.0% repeated three-word sequences on average</small></article></section><nav><button id="prev">Previous</button><select aria-label="Sample pair" id="pick"><option value="0">Pair 1 · seed 42</option><option value="1">Pair 2 · seed 43</option><option value="2">Pair 3 · seed 44</option><option value="3">Pair 4 · seed 45</option><option value="4">Pair 5 · seed 46</option><option value="5">Pair 6 · seed 47</option><option value="6">Pair 7 · seed 48</option><option value="7">Pair 8 · seed 49</option><option value="8">Pair 9 · seed 50</option><option value="9">Pair 10 · seed 51</option><option value="10">Pair 11 · seed 52</option><option value="11">Pair 12 · seed 53</option><option value="12">Pair 13 · seed 54</option><option value="13">Pair 14 · seed 55</option><option value="14">Pair 15 · seed 56</option><option value="15">Pair 16 · seed 57</option></select><button id="next">Next</button></nav><section class="pair" id="pair0"><article><h2>NCM</h2><small>1,727 ms · 104 words</small><blockquote>Once upon a time, there was a girl named Lily. She had a pretty veil that she loved to wear. One day, Lily went to the park to play with her friends.
+While Lily played with her friends, she saw her friend, Tom. Tom said, &quot;I cannot have a veil. It is different. Can you increase how big I am?&quot; Lily thought for a moment and said, &quot;No, I will find you how you are.&quot;
+They played games together, then then showed Tom how how Tom learned to be small. When they finished the game, Lily was happy. She showed her veil to Tom</blockquote></article><article><h2>AR</h2><small>2,682 ms · 101 words</small><blockquote>Once there was a girl named Sue. Sue loved to drink milk. Every morning, she would run to the kitchen to get some milk for breakfast. One morning, Sue was extra hungry! She got her bottle and started drinking her milk.
+
+Suddenly, Sue started coughing. She felt really scared because the milk was so hot! Sue&#x27;s mom was worried. She quickly took Sue to the doctor. 
+
+The doctor tried to help Sue resist the heat, but it was too much. The heat made Sue feel even more scared. So the doctor gave her some more milk.
+
+Finally, Sue stopped coughing and</blockquote></article></section><section class="pair" id="pair1"><article><h2>NCM</h2><small>1,497 ms · 104 words</small><blockquote>Once upon a time, in a small town, there was a little boy named Tim. He loved to play in the snow. He would make snowmen, houses, and even a snowman. They were always happy, but today they wanted to collect things. One day, Tim and Sue found a big pile of snow. They wanted to build a snowman.
+Tim said, &quot;Let&#x27;s collect some snow and make a fort!&quot; Sam agreed, and they started to put snow together. They were both very hard, and soon, they collected more and snow for their own snowman. They wanted to make them bigger and bigger. They found</blockquote></article><article><h2>AR</h2><small>2,556 ms · 101 words</small><blockquote>Once upon a time, there was a boy named Timmy who wanted to buy a microscope for his own garden. His mom said he was too young for one since crawling and learning in a grown-up lives. She said he had to wait until he was old enough. But Timmy didn&#x27;t want to wait. He was very messy.
+
+One day, while Timmy was playing outside, he found a microscope. He was so excited to explore the microscope, instead of cleaning it, he ended up hurting himself. He was wearing the microscope and trying to see things up close. 
+
+Timmy&#x27;s mom</blockquote></article></section><section class="pair" id="pair2"><article><h2>NCM</h2><small>2,338 ms · 97 words</small><blockquote>Once upon a time, there was an ugly goat. He never had any clothes and wore every day. He especially liked dressing them up in nice nice clothes, but he wasn&#x27;t happy. 
+One day, a older older girl came along and saw him with his imag quiet ribbons. She was very rude to the goat, “Please don&#x27;t wear wear anything!” He said, “No! you&#x27;re. I just want to wear one!”
+The little boy was too scared. He started to quarrel, so he said, “Please stop, let’s wear another one!”
+But the goat shook his head and</blockquote></article><article><h2>AR</h2><small>2,717 ms · 104 words</small><blockquote>Possible story:
+
+Lily and Max were playing with their toys in the living room. They heard a sound outside the window. It was like a small tap or a soft toy. They looked and saw a tiny door on the outside. They wondered what was inside.
+
+They ran to the window and peeked through the curtain. They saw a tiny mouse with a big tooth. It had no tooth to the bite. It looked scared and lonely. Lily and Max felt sorry for the mouse. They wanted to make it feel better.
+
+They got some bread and cheese from the kitchen. They broke the</blockquote></article></section><section class="pair" id="pair3"><article><h2>NCM</h2><small>1,752 ms · 101 words</small><blockquote>One day, a little boy named Tim went to play outside. He saw a big tree with many leaves. Tim wanted to touch the leaves, but they was too high to reach.
+&quot;Mom, can I touch the leaves?&quot; Tim asked perfectly. His mom said, &quot;Yes, but Tim. Be careful.&quot;
+Tim touched a leaf with the leaves. It was very strong, but he started to struggle. He moved slowly and placed the leaves away, but soon the wind blew harder. Tim started to cry.
+Tim&#x27;s dad came over to see what was wrong. He saw Tim and &quot;We need to fix the</blockquote></article><article><h2>AR</h2><small>2,391 ms · 106 words</small><blockquote>Once upon a time, a little boy named Tim went outside to play. The sun was warm and the sky was blue. Tim liked to play in the mud. He made mud pies and mud castles. His skin went up and down, all wet and dirty.
+
+As Tim played, he saw a happy frog. The frog hopped around him and made him laugh. They played together in the mud all day. They made little mud pies and mud castles. The frog jumped one past, then Tim splashed water.
+
+When it was time for bed, Tim and the frog put on clean clothes. They were both very</blockquote></article></section><section class="pair" id="pair4"><article><h2>NCM</h2><small>1,561 ms · 96 words</small><blockquote>Once upon a time, there was a pirate. The pirate was very serious. He successful in his navy. He had a big boat. He would show he was at his job, and he felt good.
+One day, the pirate met a little girl. The girl said, &quot;Hi, pirate! Your boat is big and scary! Can I help you?&quot; The pirate said, &quot;Yes, but you might bite.&quot; The girl said, &quot;I will be a better than you.&quot;
+One day, the bad&#x27;s&#x27;s caught the pirate&#x27;s boat. They tried to stop it, but he didn&#x27;t give him up.</blockquote></article><article><h2>AR</h2><small>2,560 ms · 89 words</small><blockquote>Possible story:
+
+Lily and Ben were at the park with their mom. They liked to play on the swings and slide, and run on the grass. They saw a vendor with a big cart of ice cream. They wanted ice cream very much.
+
+&quot;Mom, can we have ice cream, please?&quot; Lily asked.
+
+&quot;Me too, me too!&quot; Ben said.
+
+Mom looked at the cart and saw a sign that said: &quot;Popcorn, if you are good and generous. Do not be greedy or mean,&quot; she mentioned.
+
+&quot;Thank you, Mom,&quot; Ben said</blockquote></article></section><section class="pair" id="pair5"><article><h2>NCM</h2><small>1,614 ms · 109 words</small><blockquote>Once upon a time, there was a big shelf. The shelf was on top. It heavy heavy. Many kids came from place to play with the toys. One day, a little boy came and saw the boy playing with his toy car on nice shelf.
+The vendor said, &quot;You can stand tall toys for you!&quot; The little boy nodded and played with the toys. They both put the toys on the shelf as pushed them for them.
+They pushed the top to one one car first. He reached for the toys, but the heavy box fell on the shelf. It was heavy and broke into pieces. The little boy</blockquote></article><article><h2>AR</h2><small>2,452 ms · 96 words</small><blockquote>Once upon a time, there was a jolly little girl called Susie. She was playing with her marbles in her garden. Suddenly, one of Susie&#x27;s marbles rolled across the grass and into the mud. Susie tried to get it, but her arms were too small to reach. She was sad, but suddenly she had an idea.
+
+Susie ran inside to ask her dad for help. Susie: &quot;Daddy, can you help me get my marble?&quot; Her dad smiled, and told her to go back outside and try to get the marble from the mud.
+
+Susie walked back</blockquote></article></section><section class="pair" id="pair6"><article><h2>NCM</h2><small>1,833 ms · 102 words</small><blockquote>Once upon a time, in a small house, a little girl named Sally loved spaghetti. She ate it every day. Her favorite was to eat spaghetti. Sally always felt happy when she ate.
+One day, Sally went to a shop with her mom. She saw a huge spaghetti that made her! She was very excited and said, &quot;Mom, look at that big spaghetti!&quot;
+Her mom smiled and said, &quot;Yes, Sally, that is very big! Let&#x27;s go and food it for dinner.&quot;
+They bought some spaghetti and went home for dinner. Her mom gave her the huge plate and Sally was happy. From</blockquote></article><article><h2>AR</h2><small>2,450 ms · 105 words</small><blockquote>Once upon a time there was a swan called Bob. Bob was very intelligent and he knew just what he wanted to do. He wanted to make a friend.
+
+So, one sunny day Bob went to the lake. He saw a little boy playing by the lake. Bob swam over to him and said &quot;Hi!&quot;. The little boy was so excited and excited to meet Bob that he jumped into the lake to play.
+
+Bob and the little boy became best friends. Every day they would perform silly dances together near the lake. The swan, Bob, had lots of fun, and the little boy had</blockquote></article></section><section class="pair" id="pair7"><article><h2>NCM</h2><small>1,602 ms · 109 words</small><blockquote>Once upon a time, there was a little boy named Tim. Tim lived in a small house with a big door. He loved to play outside and search all day long.
+One day, Tim found a handle in his room. It was a broken door. He knew he should use it to fix things. Tim thought if he used a cloth and cloth to play in it. So, he took the cloth and the knob outside.
+When he opened the knob, Tim saw many colorful balls inside. He was very happy and successful. He felt successful for finding things. Tim played with the balls for a long time. Then</blockquote></article><article><h2>AR</h2><small>2,382 ms · 107 words</small><blockquote>Once upon a time, there was a girl who loved black. She had a pan, and she loved to squeeze it. Whenever she was happy, she would squeeze it until she landed in the circles. But one day, something bad happened. The girl was so hurt that her hands started to swell. She tried to squeeze the pan, but her hands kept getting tumbling down. She felt so sad and she hung her head.
+
+The girl&#x27;s Mom then arrived and filled her with love. Her mom saw that she was hurt and gave her a big hug. She said that if the girl felt hurt, they could</blockquote></article></section><section class="pair" id="pair8"><article><h2>NCM</h2><small>1,356 ms · 104 words</small><blockquote>Once upon a time, there was a boy named Tim. Tim had a dependable dog named Max. Tim and Max loved to play all. They would run and jump the yard. One day, Tim found a big box. He did not know what was inside. Tim did not know, but he thought it was.
+Tim asked his mom, &quot;Can you help me take the box?&quot; Tim asked. His mom tried to open the box, but it did not lock either. She put the box in Tim&#x27;s bed and he went to bed.
+That night, Tim had a bad dream. In the nightmare, Max saw</blockquote></article><article><h2>AR</h2><small>2,193 ms · 91 words</small><blockquote>Possible story:
+
+Lily and Max were twins who liked to paint. They had many colors and brushes to make pretty pictures. One day, they decided to paint on their hands and feet in the clay. They made shapes, animals, and faces. They laughed and had fun.
+
+&quot;Look, I made a dog!&quot; Lily said, showing Max her handprint. She had painted a long white circle around it. &quot;Do you like it?&quot;
+
+&quot;Yes, it looks yummy!&quot; Max said, taking a bite. He pretended to make a funny face. &quot;But I made a cake!&quot;</blockquote></article></section><section class="pair" id="pair9"><article><h2>NCM</h2><small>1,520 ms · 102 words</small><blockquote>Once upon a time, there was a little girl named Mia. She lived with her mom and dad in a small house, with a big curtain with a strong curtain. Mia liked to play on the curtain and play with her toys in other toys.
+One day, Mia&#x27;s friend, Tim, came to play in her room. &quot;What are you doing?&quot; Tim asked. &quot;I am organizing,&quot; Mia said, &quot;I am playing with my toys. Let&#x27;s play together.&quot; Mia thought this was a fun too, and they both played near the curtain and the curtain.
+After playing. Mia told Tim to be careful with</blockquote></article><article><h2>AR</h2><small>2,469 ms · 110 words</small><blockquote>Once upon a time, there was a small bird who loved to whistle. The bird lived in a tree near a farm. One day, the bird saw a carrot on the ground. The bird wanted to eat the carrot, but it was too big for the bird. The bird was sad, so it kept trying to pull the carrot out of the ground. Suddenly, a kind farmer saw the bird and the carrot. The farmer picked up the carrot and released it far away from the tree. The bird was so happy and whistled a happy tune. From that day on, the bird flew around the farm, whistling everywhere it</blockquote></article></section><section class="pair" id="pair10"><article><h2>NCM</h2><small>1,383 ms · 101 words</small><blockquote>Once upon a time, there was a little girl named Sue. Sue had a towel she loved to play with. One day, she saw a big, clean rock and wanted to play with with it.
+Sue filled the tub with water and took the shiny rock outside. She called her friend, &quot;Tom, come inside! See with me and my shiny rock!&quot; Tom came inside and saw the big, clean rock and smiled. &quot;That&#x27;s so nice, Sue! Let&#x27;s play with it!&quot;
+Sue and Tom played with the bucket, but then they wanted it again. Sue&#x27;s mom had an idea. She took out</blockquote></article><article><h2>AR</h2><small>2,450 ms · 102 words</small><blockquote>Possible story:
+
+Ben and Mia were playing with their toys in the living room. They had a lot of fun making noises and pretending to be animals. Ben had a toy lion that he liked to roar with. Mia had a toy shop that she could shop and buy things.
+
+But then, their mom came in and said, &quot;Kids, it&#x27;s time for your nap. You need to rest and grow. Come on, follow me to the bedroom.&quot; She took the toy from Ben and put it on the shelf. &quot;You can play with your toys again after your nap.&quot;
+
+Ben and Mia</blockquote></article></section><section class="pair" id="pair11"><article><h2>NCM</h2><small>1,281 ms · 106 words</small><blockquote>Once upon a time, there was a little girl who loved to blow string. She was very creative and learned new things. One day, she decided to prepare a balloon with hand. She took a, long string and started to blow it into a line.
+When she finished, the string was all tied up tight. She showed it to her mom and said, &quot;Look at my new string! I can blow it up!&quot; Her mom smiled and said, &quot;Let&#x27;s hold the kite tight thing and see what happens if we can try.&quot;
+So, she and her mom took blowing the string and laughing and having fun.</blockquote></article><article><h2>AR</h2><small>2,438 ms · 90 words</small><blockquote>Possible story:
+
+Lily was a curious girl who liked to learn new things. One day, she saw her mom polish a big red vest in the closet. She wanted to try it too.
+
+&quot;Mom, can I polish your vest?&quot; she asked.
+
+&quot;Sure, Lily, but be careful. It&#x27;s very old and cheap,&quot; Mom said, taking the vest from her.
+
+Lily took the vest and rubbed it with a cloth. She rubbed the vest until it shone like the stars. She was very happy. She showed the vest to her friend, Ben.
+
+&quot;</blockquote></article></section><section class="pair" id="pair12"><article><h2>NCM</h2><small>1,364 ms · 112 words</small><blockquote>One day, a small boy named Tim went to play outside. It was a dull day and he liked to see new things and find. Tim saw a big, tall tree and he wanted to climb it. He needed to be very careful when he climbed up.
+As Tim climbed, went higher and higher. He looked down and saw a cat in it. The cat was making smoke from fire. The cat wanted to warn Tim about the cat smoke and he forgot to climb down.
+Tim was a very smart boy and he kept climbing the tree. He knew that if he was persistent and kept persistent, he could do it</blockquote></article><article><h2>AR</h2><small>2,427 ms · 101 words</small><blockquote>Once upon a time, there was a little girl named Daisy. She had a crib in her bedroom, even though she was only three years old. One day, Daisy was running around the house and she could not find her mom anywhere.
+
+Daisy was looking around and she was feeling very confused. She decided to look out the window to see if her mom was near, but she couldn&#x27;t see her. Then she heard a voice calling. It was her mom.
+
+&quot;Where are you, Daisy?&quot; she said.
+
+Daisy told her mom she was doing something very strange and very confused. Her</blockquote></article></section><section class="pair" id="pair13"><article><h2>NCM</h2><small>1,539 ms · 105 words</small><blockquote>Once upon a time, there was a little girl named Mia. She had a pretty bracelet. She loved her bracelet very much and would take care of it. One day, it was very important. Mia wanted to show her bracelet to her friend, Tim.
+Mia went to Tim&#x27;s house and said, &quot;Look at my pretty bracelet! I to play with it!&quot; Tim was excited too, but he held it tight. He told Mia that it was important. Mia didn&#x27;t want Tim to forget it, so she was very brave of Mia.
+The next day, Tim came back outside and Mia forgot about the bracelet and</blockquote></article><article><h2>AR</h2><small>2,329 ms · 103 words</small><blockquote>Once upon a time, there was a girl named Sarah. Sarah was very glad because it was a sunny day. When she stepped outside, she saw a spark on her shoe. She recognized the spark because it had landed on her foot. 
+
+So Sarah quickly ran to her mom and showed her the spark. Mom held Sarah&#x27;s shoe and smiled at her. Then she said, &quot;It&#x27;s so pretty! Remember to put your shoes away before we go outside.&quot; 
+
+Sarah put away her shoes from the spark. Then she ran outside and played on the swing. She held on to the swing, feeling the</blockquote></article></section><section class="pair" id="pair14"><article><h2>NCM</h2><small>1,460 ms · 109 words</small><blockquote>Once upon a time there was a gifted duck. He wanted to be the best best duck ever. Every day he looked out for fish to eat.
+One day, the duck saw swimming in a pond and he wanted catch it with a big net. He started running to catch the fish. Unfortunately, the fish slipped away and disappeared. The duck was very sad and angry.
+The duck replied “I have an idea! Let&#x27;s try to find a way to take this fish. I will catch it so let it go into the net and soon he began to find the deep blue sea. He looked into the sea,</blockquote></article><article><h2>AR</h2><small>2,257 ms · 95 words</small><blockquote>Possible story:
+
+Lila and Ben were twins who liked to play in the garden. They had a big tree with many fruits on it. They liked to pick the fruits and share them with their friends.
+
+One day, they saw a new plant in the garden. It was green and had many spikes. They did not know what it was. They ran to find their mom and dad.
+
+&quot;Mom, dad, what is this?&quot; Lila asked.
+
+&quot;That is a cactus,&quot; mom said. &quot;It is a kind of fruit that grows in the desert. It has prick</blockquote></article></section><section class="pair" id="pair15"><article><h2>NCM</h2><small>1,500 ms · 109 words</small><blockquote>Once upon a time, in a small house, there lived a boy named Tom and a little sister named Sue. They loved to play outside in nature. One day, they found a bird with a wing and could not fly. Tom wanted to help the bird, so they decided to take it home.
+They tried keep the bird safe, but they did not know where they belonged or not. They felt sad and did not know what to do. Then, a kind girl named Sue saw the bird. She told Tom that the bird&#x27;s wing was still hurt.
+Sue showed Tom how he and Sue became friends. Tom was</blockquote></article><article><h2>AR</h2><small>2,412 ms · 106 words</small><blockquote>Once upon a time, there was a big red raven. He was very impressive and had shiny black feathers. He loved to fly through the sky and eat all the yummy things he could find. People would call out his name to him and he would fly around until he was his sight. 
+
+One day, the raven flew far away from home. He flew lower and lower and he was getting tired. Suddenly, he heard a little girl calling for him. He looked down and saw that she was 3 years old. 
+
+The little girl said she wanted to come and have a look around. He smiled</blockquote></article></section><p><small>These models use different tokenizers, parameter counts and training recipes. Matching seeds identify runs and do not imply a shared plot. Dashed lines mark story boundaries. Samples can end mid-sentence at the fixed token budget. Repetition is a descriptive measure, not a quality rating. See README.md for protocol and published results.</small></p>
+<script>
+const pick=document.querySelector('#pick'), prev=document.querySelector('#prev'), next=document.querySelector('#next');
+function show(){document.querySelectorAll('.pair').forEach((el,i)=>el.style.display=i===pick.selectedIndex?'grid':'none');prev.disabled=pick.selectedIndex===0;next.disabled=pick.selectedIndex===15}
+prev.onclick=()=>{pick.selectedIndex--;show()};next.onclick=()=>{pick.selectedIndex++;show()};pick.onchange=show;show()
+</script></html>

@@ -2,6 +2,8 @@
 
 [Architecture diagram](architecture.pdf) · [Actual Sudoku run](examples/sudoku.txt) · [Original project documentation](UPSTREAM.md)
 
+[CPU benchmark and 16 paired TinyStories samples](comparison/README.md)
+
 This PyTorch project implements the two training stages in Kumbong et al., *Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation*. It builds on [HazyResearch/ncm](https://github.com/HazyResearch/ncm/tree/d1acbf2acbac25a790b6c178a9aad1a7e32580a4) under the included MIT license. The new work includes the training pipeline, training presets, cutoff loss and LM1B dual reconstruction path, custom-input inference, Sudoku validation, examples and tests.
 
 ## Run a pretrained model
