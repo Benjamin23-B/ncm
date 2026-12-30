@@ -67,4 +67,10 @@ The six config/paper presets follow Tables 5 and 6 for widths, heads, depths, dr
 - This is a single-device FP32 trainer with AdamW, warmup, cosine decay to 10% of peak, gradient clipping at 1 and seed 42. The defaults use the large paper update and batch budgets. Start with explicit small --batch and --steps values. Use --micro to accumulate gradients, with EMA updated per microbatch. Long OWT sequences require substantial memory even at batch one because attention masks are dense. NPZ data is loaded into RAM. Distributed training, benchmark-scale mixed precision runs and dataset acquisition are outside this trainer.
 - CPU verification used PyTorch 2.8.0 and Python 3.12. All 54 tests passed, including full preset construction on PyTorch's metadata device and reduced-size forward, backward and generation tests for all six tasks. Full-size Sudoku ran two updates per stage, reloaded the saved models and generated IDs. Released Sudoku easy inference solved the included puzzle in 12 levels. Other pretrained models and the paper's aggregate accuracy, quality and speed measurements were not verified here.
 
+## Why the AR refinement experiment has its own branch
+
+The `main` branch preserves the original NCM benchmark. Five of the 16 TinyStories drafts contained adjacent repeated words. On `experiment/ar-refinement`, GPT-Neo can score edits to those drafts after NCM generates them. Keeping this change separate makes it easy to measure the extra latency and compare edits against the same unmodified outputs.
+
+The prototype removed all nine repeats in those drafts, but the same examples motivated the rule. Before merging, test on unseen stories and compare against simple duplicate removal. Check whether GPT-Neo preserves intentional repetition well enough to justify its extra processing time.
+
 Try optional [GPT-Neo duplicate-word refinement](comparison/README.md#experimental-ar-refinement) with `python predict.py tinystories --fetch --refine`.
