@@ -25,3 +25,18 @@ def test_control_scoring():
     assert stats["guarded"]["incorrect"] == 0
     assert stats["guarded"]["changed"] == stats["guarded"]["pairs_left"] == 1
     assert results[0]["edits"]["guarded"]["output"] is None
+
+
+def test_saved_draft_scores_and_review():
+    import json
+    from comparison.evaluate_edits import HERE
+    from comparison.review import build
+    drafts = json.loads((HERE / "drafts.json").read_text())
+    report = json.loads((HERE / "edit_results.json").read_text())["drafts"]
+    assert len({r["text"] for r in drafts}) == 64
+    assert summarize(drafts, report["results"]) == report["summary"]
+    sheet, key = build(drafts, report["results"])
+    assert len(key) == 12
+    assert all(set(row) == {"A", "B"} for row in key.values())
+    assert sheet == (HERE / "review.md").read_text()
+    assert key == json.loads((HERE / "review_key.json").read_text())

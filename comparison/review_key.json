@@ -1,0 +1,122 @@
+{
+  "1000-1": {
+    "A": [
+      "simple",
+      "gpt_neo"
+    ],
+    "B": [
+      "original",
+      "conservative"
+    ]
+  },
+  "1001-1": {
+    "A": [
+      "original",
+      "conservative"
+    ],
+    "B": [
+      "simple",
+      "gpt_neo"
+    ]
+  },
+  "1002-3": {
+    "A": [
+      "original",
+      "conservative",
+      "gpt_neo"
+    ],
+    "B": [
+      "simple"
+    ]
+  },
+  "1004-0": {
+    "A": [
+      "simple",
+      "gpt_neo"
+    ],
+    "B": [
+      "original",
+      "conservative"
+    ]
+  },
+  "1005-1": {
+    "A": [
+      "original",
+      "conservative"
+    ],
+    "B": [
+      "simple",
+      "gpt_neo"
+    ]
+  },
+  "1006-2": {
+    "A": [
+      "original",
+      "conservative",
+      "gpt_neo"
+    ],
+    "B": [
+      "simple"
+    ]
+  },
+  "1006-3": {
+    "A": [
+      "simple",
+      "gpt_neo"
+    ],
+    "B": [
+      "original",
+      "conservative"
+    ]
+  },
+  "1007-2": {
+    "A": [
+      "original",
+      "conservative"
+    ],
+    "B": [
+      "simple",
+      "gpt_neo"
+    ]
+  },
+  "1008-0": {
+    "A": [
+      "simple",
+      "gpt_neo"
+    ],
+    "B": [
+      "original",
+      "conservative"
+    ]
+  },
+  "1013-2": {
+    "A": [
+      "simple"
+    ],
+    "B": [
+      "original",
+      "conservative",
+      "gpt_neo"
+    ]
+  },
+  "1014-3": {
+    "A": [
+      "simple",
+      "gpt_neo"
+    ],
+    "B": [
+      "original",
+      "conservative"
+    ]
+  },
+  "1015-2": {
+    "A": [
+      "original",
+      "conservative"
+    ],
+    "B": [
+      "simple",
+      "gpt_neo"
+    ]
+  }
+}

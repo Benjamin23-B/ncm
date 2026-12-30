@@ -46,3 +46,27 @@ The first command prints the original and edited story. The second emits one JSO
 For up to three adjacent repeated word pairs per segment, the refiner tries keeping or deleting the second word. GPT-Neo scores all candidates together in one causal forward pass. The best edit must reduce average negative log likelihood by more than 0.02 nats per token. This initial threshold is a heuristic. Drafts without matches skip the model.
 
 [Replay results](refined.jsonl) show that all nine adjacent repeats across five drafts were removed. The other eleven drafts were unchanged. Mean additional CPU time over all 16 drafts was 304 ms after warmup, ranging from 383 ms to 2.05 seconds for drafts that required scoring. This measures postprocessing alone. The sample set motivated this rule, so it cannot establish generalization. The method can delete intentional emphasis or valid phrases like “had had” and cannot fix plot contradictions or general grammar. A useful next check is a blinded comparison on unseen drafts against simple deletion without GPT-Neo.
+
+## Follow-up on 64 new drafts
+
+**Keep editing optional.** GPT-Neo repaired every planted duplicate, but also removed intentional repetition in seven of twelve preservation examples. For example, it reduced “very very happy” to “very happy.” It correctly retained “had had lunch.” The conservative rule missed all 13 pairs in the generated drafts.
+
+| Editor | Drafts edited / 64 | Pairs removed / 13 | Correct repairs / 12 | Intended repeats kept / 12 | Mean added time per draft |
+|---|---:|---:|---:|---:|---:|
+| Delete every detected pair's second word | 12 | 13 | 12 | 0 | 0.028 ms |
+| Conservative word list | 0 | 0 | 9 | 12 | 0.023 ms |
+| GPT-Neo | 9 | 10 | 12 | 5 | 99.6 ms |
+
+We generated 64 distinct [drafts](drafts.json) with seeds 1000–1015 and four samples per seed. Each run generated 128 native tokens and we kept text up to the first story boundary. We applied each editor to the same text. The original detector found 13 non-overlapping adjacent English word pairs across 12 drafts. Removing a pair does not guarantee a better story. The [masked review sheet](review.md) includes every draft where the methods differ. Identical versions appear once. The [answer key](review_key.json) lists which methods produced each version. No human preference scores have been collected.
+
+The [24 authored controls](controls.json) specify which repetitions to keep and which to repair. These are diagnostic examples, not a representative sample of natural error rates. The conservative list was developed with these examples available. The GPT-Neo threshold stayed at 0.02. [Results](edit_results.json) include per-example timings and edits. A null output means no change. Timing covers editing alone on two CPU threads after warmup, including drafts that skipped the model. Each method ran once per text, so small timing differences between rules are unreliable.
+
+To repeat the experiment, run the following from the project root in a disposable checkout with TinyStories weights installed. The commands regenerate the tracked data and review files.
+
+```bash
+python -m comparison.drafts
+python -m comparison.evaluate_edits --out comparison/edit_results.json
+python -m comparison.review
+```
+
+To try the lightweight editor, run `python predict.py tinystories --fetch --conservative`. It applies a fixed word list without loading GPT-Neo. The normal prediction command leaves the draft untouched.

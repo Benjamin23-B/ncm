@@ -74,3 +74,5 @@ The `main` branch preserves the original NCM benchmark. Five of the 16 TinyStori
 The prototype removed all nine repeats in those drafts, but the same examples motivated the rule. Before merging, test on unseen stories and compare against simple duplicate removal. Check whether GPT-Neo preserves intentional repetition well enough to justify its extra processing time.
 
 Try optional [GPT-Neo duplicate-word refinement](comparison/README.md#experimental-ar-refinement) with `python predict.py tinystories --fetch --refine`.
+
+[Follow-up on 64 new drafts](comparison/README.md#follow-up-on-64-new-drafts) compares GPT-Neo with two deletion rules. Both editing modes remain opt-in.
