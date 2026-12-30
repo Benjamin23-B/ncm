@@ -1,0 +1,9 @@
+torch>=2.6
+numpy
+omegaconf
+hydra-core
+transformers>=4.51,<5
+huggingface_hub[cli]
+regex
+rouge_score
+sacrebleu
